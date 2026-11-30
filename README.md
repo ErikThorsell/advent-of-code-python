@@ -1,26 +1,26 @@
 # Advent of Code -- Python
 
-This repository is based on my goto template for Python projects using [Poetry][poetry].
-You can find the template [HERE][py-template].
+Python and [uv][uv] are managed with [mise][mise], and dependencies with uv.
 
 ## Setup
 
-1. Follow the instructions in [my template repository][py-template]
-2. Run `poetry install`
+```
+$> mise install   # installs Python and uv, creates .venv and activates it in your shell
+$> uv sync        # installs the project and its dependencies into .venv
+```
 
 ## Development
 
 ```
-$> poetry install
-$> pip install setup_tools   # <-- needed for z3-solver
-$> advent_of_code --year $year --day $day
+$> advent_of_code --year $year --day $day   # or: uv run advent_of_code ...
 ```
 
-The above will create one solution file: `src/advent_of_code/y${year}/d${day}.py` and one
-test file in `tests/y${year}/test_d${day}.py`.
+The above will create a solution file, `src/advent_of_code/y${year}/d${day}.py`, with
+`test_1`/`test_2` functions for the puzzle examples.
 Write your solution in the solution file and re-run the `advent_of_code ...` command to run
 your solution.
-Run your tests by running: `pytest`.
+Run the example tests with `uv run pytest` (e.g. `uv run pytest src/advent_of_code/y2025`),
+and lint/type-check with `./qa.sh`.
 
 ## Previous years
 
@@ -31,5 +31,5 @@ Run your tests by running: `pytest`.
 
 
 <!-- REFERENCES -->
-[poetry]: https://python-poetry.org/
-[py-template]: https://github.com/erikThorsell/poetry_project_template
+[mise]: https://mise.jdx.dev/
+[uv]: https://docs.astral.sh/uv/
